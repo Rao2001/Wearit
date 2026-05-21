@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Reset ─────────────────────────────────────── */
+@layer base {
+  :root {
+    --background: #0A0A0A;
+    --surface: #141414;
+    --gold: #C9A84C;
+    --cream: #F5ECD7;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0A0A0A;
+    color: #F5ECD7;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Grain texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.35;
+  }
+
+  ::selection {
+    background: rgba(201, 168, 76, 0.3);
+    color: #F5ECD7;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0A0A0A;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2A2A2A;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C9A84C;
+  }
+}
+
+/* ─── Component Utilities ────────────────────────────── */
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+  }
+
+  .gold-border {
+    @apply border border-gold/30;
+  }
+
+  .btn-gold {
+    @apply bg-gold text-background font-semibold px-6 py-3 rounded-xl
+           hover:bg-goldLight transition-all duration-200 active:scale-95
+           shadow-lg shadow-gold/20;
+  }
+
+  .btn-outline {
+    @apply border border-gold/40 text-cream px-6 py-3 rounded-xl
+           hover:bg-gold/10 transition-all duration-200 active:scale-95;
+  }
+
+  .section-title {
+    @apply font-display text-4xl md:text-5xl font-bold text-cream leading-tight;
+  }
+
+  .section-subtitle {
+    @apply text-muted text-lg font-body leading-relaxed;
+  }
+
+  /* AR Camera frame pulsing ring */
+  .ar-frame {
+    @apply border-2 border-gold/60 rounded-2xl animate-pulse-ring;
+    box-shadow: 0 0 20px rgba(201, 168, 76, 0.2), inset 0 0 20px rgba(201, 168, 76, 0.05);
+  }
+
+  /* Scanning animation for garment extraction */
+  .scan-line {
+    @apply absolute left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent;
+    animation: scan 1.5s ease-in-out infinite;
+  }
+
+  /* Gold shimmer text */
+  .shimmer-text {
+    background: linear-gradient(90deg, #C9A84C 0%, #F5ECD7 40%, #E8C96B 60%, #C9A84C 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s linear infinite;
+  }
+
+  /* Step number badge */
+  .step-badge {
+    @apply w-10 h-10 rounded-full bg-gold/10 border border-gold/30
+           flex items-center justify-center text-gold font-display font-bold text-lg;
+  }
+}
+
+/* ─── Page Transitions ───────────────────────────────── */
+@layer utilities {
+  .page-enter {
+    animation: fadeIn 0.4s ease forwards;
+  }
+
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+}
